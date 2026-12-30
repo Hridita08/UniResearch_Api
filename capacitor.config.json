@@ -1,0 +1,19 @@
+{
+  "appId": "bd.uniresearch.app",
+  "appName": "UniResearch BD",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": ["*"]
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_launcher",
+      "iconColor": "#047857"
+    }
+  }
+}

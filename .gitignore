@@ -1,0 +1,16 @@
+# Node & Capacitor build caches
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+
+# Keep the built installable APK at the root
+!UniResearch-BD-v1.0.apk
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+*.iml
+.idea/

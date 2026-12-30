@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>UniResearch BD — Android App</title>
+    <script>
+      window.UR_NATIVE_APP = true;
+      window.UR_DEFAULT_SERVER = 'http://10.130.217.46:8000';
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        body {
+          font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+          background: #f8fafc;
+          color: #0f172a;
+          padding-top: env(safe-area-inset-top);
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+        .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        @keyframes urFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes urPopIn { 0% { opacity: 0; transform: scale(0.88) translateY(12px); } 70% { opacity: 1; transform: scale(1.02) translateY(-2px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+        @keyframes urDraw { from { stroke-dashoffset: 360; } to { stroke-dashoffset: 0; } }
+        @keyframes urOrbitDraw { from { stroke-dashoffset: 980; } to { stroke-dashoffset: 0; } }
+        @keyframes urSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes urSparkFloat { 0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.45)); } 50% { transform: translateY(-3px) scale(1.08); filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.9)); } }
+        @keyframes urAuroraPulse { 0%, 100% { transform: scale(1); opacity: 0.45; } 50% { transform: scale(1.12); opacity: 0.72; } }
+        .ur-animate-fade-up { animation: urFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .ur-animate-pop { animation: urPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .ur-svg-draw { stroke-dasharray: 360; stroke-dashoffset: 360; animation: urDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .ur-orbit-draw { stroke-dasharray: 980; stroke-dashoffset: 980; animation: urOrbitDraw 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+        .ur-spin-slow { transform-origin: center; animation: urSpinSlow 34s linear infinite; }
+        .ur-spark-float { transform-box: fill-box; transform-origin: center; animation: urSparkFloat 3s ease-in-out infinite; }
+        .ur-aurora { animation: urAuroraPulse 7s ease-in-out infinite; }
+        .ur-card-interactive { transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease; }
+        .ur-card-interactive:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -14px rgba(4, 120, 87, 0.22); border-color: rgba(16, 185, 129, 0.45); }
+    </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+    <div id="root" class="flex-1 flex flex-col"></div>
+    <script src="native-bridge.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
